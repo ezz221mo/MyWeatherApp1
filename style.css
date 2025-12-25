@@ -1,0 +1,418 @@
+
+/* (اختياري لطريقة Tailwind الصحيحة) */
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+/* إعدادات عامة */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color1: hsl(243, 96%, 9%);
+  --color2: hsl(243, 27%, 20%);
+  --color3: hsl(243, 23%, 24%);
+  --color4: hsl(243, 23%, 30%);
+  --color5: hsl(240, 6%, 70%);
+  --color6: hsl(250, 6%, 84%);
+  --color7: hsl(0, 0%, 100%);
+  --OrangeColor: hsl(28, 100%, 52%);
+  --BlueColor: hsl(233, 67%, 56%);
+  --BlueColor2: hsl(248, 70%, 36%);
+  --FontBody: 18px;
+
+  /* مسافات قياسية */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --radius-1: 6px;
+  --radius-2: 10px;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  background-color: var(--color1);
+  color: var(--color7);
+  padding: 0;
+  margin: 0;
+  font-size: var(--FontBody);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* تحسينات وصول */
+:focus-visible {
+  outline: 2px solid var(--OrangeColor);
+  outline-offset: 2px;
+}
+
+/* رأس الصفحة واللوجو */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-5);
+  background-color: transparent;
+}
+
+.logo {
+  margin-inline: auto;
+  margin-block: 30px 0;
+  width: 270px;
+  display: block;
+}
+
+/* المحتوى الرئيسي */
+main {
+  display: grid;
+  place-items: center;
+  gap: 24px;
+  padding-inline: 16px;
+  padding-bottom: 64px;
+}
+
+/* قسم البحث */
+main .Search {
+  margin-top: 35px;
+  max-width: 960px;
+  width: 100%;
+}
+
+.Search h3 {
+  font-weight: 700;
+  text-align: center;
+  font-size: calc(18px + var(--FontBody));
+  margin: 0;
+}
+
+.Search .SearchInput {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 19px;
+  justify-content: center;
+  align-items: center;
+}
+
+.SearchInput input {
+  width: min(22rem, 90vw);
+  background-color: var(--color3);
+  padding: 10px 12px;
+  border-radius: var(--radius-2);
+  border: 1px solid var(--color4);
+  text-align: center;
+  color: var(--color7);
+  font-size: calc(3px + var(--FontBody));
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.SearchInput input::placeholder {
+  color: var(--color6);
+}
+
+.SearchInput input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--BlueColor) 40%, white 60%);
+  transform: translateY(-1px);
+}
+
+.SearchInput button {
+  background-color: var(--BlueColor);
+  color: var(--color7);
+  text-align: center;
+  min-width: 96px;
+  border: none;
+  border-radius: var(--radius-1);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 12px;
+  transition: background-color 0.2s ease, letter-spacing 0.2s ease, transform 0.2s ease;
+}
+
+.SearchInput button:hover {
+  background-color: var(--BlueColor2);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transform: translateY(-1px);
+}
+
+/* معلومات الطقس */
+main .WeatherInfo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+}
+
+/* البطاقة */
+main section .Card {
+  position: relative;
+  width: 100%;
+  max-width: 530px;
+  margin-inline: auto;
+  background: linear-gradient(180deg, var(--color3), var(--color2));
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+main section .CardInfo {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  text-align: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1;
+}
+
+main section .CardInfo .carde h5 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 8px 0;
+}
+
+main section .CardInfo .carde p {
+  font-weight: 400;
+  color: var(--color5);
+  margin: 0;
+}
+
+main section .CardInfo h3 {
+  font-size: clamp(40px, 8vw, 80px);
+  margin: 0;
+}
+
+main section .Card img {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 0;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  opacity: 0.15; /* شكل زخرفي خلفي */
+}
+
+/* طقس اليوم */
+main section .DailyWeather {
+  display: flex;
+  gap: 17px;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  max-width: 530px;
+  margin-inline: auto;
+}
+
+main section .DailyWeather div {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color3);
+  text-align: start;
+  padding: 10px;
+  width: 25%;
+  min-width: 120px;
+  border-radius: var(--radius-2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--color4);
+}
+
+main section .DailyWeather div p {
+  font-weight: 400;
+  color: var(--color5);
+  font-size: 15px;
+  margin: 0 0 6px 0;
+}
+
+main section .DailyWeather div h6 {
+  font-size: calc(5px + var(--FontBody));
+  margin: 0;
+}
+
+main section .DailyWeather div:hover {
+  transform: translateY(-2px);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* طقس الأسبوع */
+.WeekWeather {
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  color: var(--color7);
+}
+
+.week-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: start;
+}
+
+.WeekWeather .Week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 15px;
+}
+
+.week-card {
+  background-color: var(--color3);
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--color4);
+}
+
+.week-card:hover {
+  transform: translateY(-2px);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.week-card > p {
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+.week-card img {
+  width: 60px;
+  margin: 0 auto 10px auto;
+  display: block;
+}
+
+.week-temps {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.week-temps p {
+  margin: 0;
+}
+
+.week-temps p:first-child {
+  font-weight: bold;
+}
+
+.week-temps p:last-child {
+  color: var(--color5);
+}
+
+/* ===========================
+   300px → 700px  (Mobile)
+   =========================== */
+@media (min-width: 300px) and (max-width: 700px) {
+
+  .logo {
+    margin: 20px auto;
+    width: 180px;
+  }
+
+  .Search h3 {
+    font-size: 18px;
+  }
+
+  .SearchInput {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .SearchInput input {
+    width: 14rem;
+  }
+
+  .SearchInput input:focus {
+    width: 15rem;
+  }
+
+  main .WeatherInfo {
+    grid-template-columns: 1fr;
+  }
+
+  .Card {
+    width: 100%;
+  }
+
+  .CardInfo {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .DailyWeather {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .DailyWeather div {
+    width: 45%;
+    min-width: unset;
+  }
+
+  .WeekWeather {
+    width: 100%;
+  }
+
+  .WeekWeather .Week {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===========================
+   701px → 1120px  (Tablet)
+   =========================== */
+@media (min-width: 701px) and (max-width: 1120px) {
+  .WeekWeather .Week {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ===========================
+   1121px → 1440px  (Desktop)
+   =========================== */
+@media (min-width: 1121px) and (max-width: 1440px) {
+
+  .logo {
+    width: 250px;
+  }
+
+  .Card {
+    max-width: 520px;
+  }
+
+  .DailyWeather {
+    max-width: 520px;
+  }
+
+  .WeekWeather {
+    max-width: 520px;
+  }
+
+  .WeekWeather .Week {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* تحسينات إضافية اختيارية للوضع الداكن */
+@media (prefers-color-scheme: dark) {
+  .SearchInput input {
+    border-color: color-mix(in oklab, var(--color4) 70%, black 30%);
+  }
+}
